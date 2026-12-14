@@ -4,6 +4,8 @@ Shared date-driven seasonal/holiday theme for the dre-infra family apps
 (Recipe Box, Grocery Box, Focus Box, Flash Box, ...). Every app pins a tag,
 so a new holiday or color fix is made once here.
 
+[Preview the interactive component gallery](docs/frontend.md#preview-the-component-gallery)
+
 ## What it does
 
 - Picks today's theme: **single day > whole month > season**

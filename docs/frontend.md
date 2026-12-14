@@ -5,6 +5,35 @@ component CSS, with no global reset or consumer Tailwind configuration. The
 shadcn/ui button uses Radix Slot and class-variance-authority. Radix handles
 modal focus and tab selection. Lucide supplies the menu and close icons.
 
+## Preview the component gallery
+
+From the repository root with Python 3.11+ and Node 24, run
+
+```sh
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install .
+cd frontend
+npm ci
+npm run gallery
+```
+
+Open `/gallery/` on the local URL Vite prints. Cloud Club uses fictional
+observations and a fixed April 1 date for Automatic. Expand Appearance to
+try every palette, mode and effects level. Full adds a drifting scene and
+click bursts, Subtle gives a single fading decoration, and Minimal turns
+them off. System reduced motion pauses decorations. Preferences persist in
+this origin's local storage. The badge and counter reset on refresh.
+
+Switch chart tabs with the arrow keys and try Escape in Edit badge.
+Restart the preview after changing Flask templates or static assets.
+The generated HTML and assets stay in the ignored gallery output.
+Recharts and react-is are development dependencies. The library build
+starts at `src/index.tsx` and the Python package only collects from `src/`.
+
+To run the browser checks from `frontend/`, install Chromium with
+`npx playwright install --with-deps chromium --only-shell` and run `npm test`.
+
 ## Install a release
 
 After the first `frontend-v1.0.0` GitHub Release is published, run these commands
