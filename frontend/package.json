@@ -1,0 +1,41 @@
+{
+  "name": "@dre-infra/house-theme",
+  "version": "1.0.0",
+  "type": "module",
+  "files": [
+    "dist",
+    "THIRD_PARTY.txt"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "scripts": {
+    "build": "vite build && tsc && cp src/bundle.css dist/style.css && assets=../src/house_theme/static && cp \"$assets\"/calendar.css \"$assets\"/tokens.css \"$assets\"/*.woff2 \"$assets\"/*-OFL.txt dist/",
+    "release": "npm run build && mkdir -p release && npm pack --pack-destination release && cd release && sha256sum dre-infra-house-theme-$npm_package_version.tgz > SHA256SUMS",
+    "test": "npm run release && bash test/consumer.sh"
+  },
+  "dependencies": {
+    "class-variance-authority": "0.7.1",
+    "lucide-react": "1.91.0",
+    "radix-ui": "1.8.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}
