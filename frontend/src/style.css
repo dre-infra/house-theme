@@ -1,0 +1,97 @@
+@reference "tailwindcss";
+
+.house-button {
+  @apply inline-flex items-center justify-center rounded-lg cursor-pointer;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid transparent;
+  font: 600 var(--size-body)/var(--leading-body) var(--font-body);
+  padding: var(--space-2) var(--space-4);
+  gap: var(--space-2);
+}
+.house-button:disabled {
+  @apply cursor-not-allowed opacity-50;
+}
+.house-outline {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+}
+:is(.house-button, .house-field input, .house-tabs [role='tabpanel'], .house-nav a):focus-visible {
+  outline: var(--focus-ring);
+  outline-color: var(--text);
+  outline-offset: var(--focus-offset);
+}
+
+.house-dialog,
+.house-field,
+.house-nav,
+.house-tabs {
+  color: var(--text);
+  font: var(--size-body)/var(--leading-body) var(--font-body);
+}
+.house-field,
+.house-dialog {
+  @apply flex flex-col;
+  gap: var(--space-2);
+}
+.house-field input {
+  @apply rounded-lg min-w-0;
+  font: inherit;
+  color: inherit;
+  background: var(--surface-2);
+  padding: var(--space-2);
+  border: 1px solid var(--muted);
+}
+.house-field [role='alert'] {
+  @apply font-bold;
+}
+.house-overlay {
+  @apply fixed inset-0 z-40;
+  background: rgb(0 0 0 / 0.55);
+}
+.house-dialog {
+  @apply fixed z-50 box-border rounded-xl overflow-auto;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: 90dvh;
+  width: min(28rem, 92vw);
+  background: var(--surface);
+  box-shadow: var(--shadow-lift);
+  padding: var(--space-6);
+  gap: var(--space-4);
+}
+.house-dialog :is(h2, p) {
+  margin: 0;
+}
+.house-dialog h2 {
+  font: 600 var(--size-heading)/var(--leading-heading) var(--font-display);
+}
+.house-dialog > .house-button:last-child {
+  align-self: end;
+}
+.house-sidebar {
+  @apply rounded-none;
+  margin: 0;
+  max-height: 100dvh;
+  height: 100dvh;
+  width: min(20rem, 90vw);
+}
+.house-nav,
+.house-tabs [role='tablist'] {
+  @apply flex flex-wrap;
+  gap: var(--space-3);
+  padding: var(--space-2);
+}
+.house-sidebar .house-nav {
+  @apply flex-col;
+}
+.house-nav a {
+  color: inherit;
+}
+.house-nav [aria-current],
+.house-tabs [aria-selected='true'] {
+  @apply font-bold underline underline-offset-4;
+  border-color: currentColor;
+}
