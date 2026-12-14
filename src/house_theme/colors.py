@@ -77,6 +77,8 @@ def neutrals(p):
         '--text': mix('#f0f0f0', p, 0.06),
         '--muted': mix('#a8a8a8', p, 0.15),
         '--border': mix('#333333', p, 0.18),
+        '--shadow': '0 2px 8px rgb(0 0 0 / 30%)',
+        '--shadow-lift': '0 12px 32px rgb(0 0 0 / 45%)',
     }
     return light, dark
 
@@ -108,6 +110,7 @@ def palette(theme):
         **dark_neutrals,
         '--accent': dp,
         '--accent-2': ds,
+        '--accent-soft-light': theme['soft'],
         '--on-accent': best_text_on(dp),
         # Light-mode tints would be bright blocks on a dark page.
         '--accent-soft': 'color-mix(in srgb, var(--accent) 22%, var(--surface))',

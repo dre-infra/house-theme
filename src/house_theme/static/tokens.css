@@ -1,0 +1,30 @@
+@font-face {
+    font-family: Inter;
+    src: url("./inter-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: Outfit;
+    src: url("./outfit-latin-wght-normal.woff2") format("woff2");
+    font-weight: 100 900;
+    font-display: swap;
+}
+
+:root {
+    --font-body: Inter, system-ui, sans-serif;
+    --font-display: Outfit, system-ui, sans-serif;
+    --size-body: 1rem;
+    --size-heading: 1.5rem;
+    --leading-body: 1.5;
+    --leading-heading: 1.2;
+    --space-1: .25rem;
+    --space-2: .5rem;
+    --space-3: .75rem;
+    --space-4: 1rem;
+    --space-6: 1.5rem;
+    --space-8: 2rem;
+    --focus-ring: 2px solid currentColor;
+    --focus-offset: 3px;
+}

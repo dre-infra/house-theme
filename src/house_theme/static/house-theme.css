@@ -1,7 +1,4 @@
-/* house-theme — banner + particle styles shared by every family app.
-   Accent variables (--accent, --accent-2, --accent-soft-light, --on-accent,
-   --banner-*) are set per theme by house_theme/head.html; the app's own
-   style.css keeps the neutrals and its dark-mode --accent-soft mix. */
+@import "./tokens.css";
 
 /* ---- Banner ---------------------------------------------------------- */
 .theme-banner {
