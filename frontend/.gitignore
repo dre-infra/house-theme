@@ -1,3 +1,5 @@
 node_modules/
 dist/
 release/
+gallery/index.html
+gallery/_house-theme/

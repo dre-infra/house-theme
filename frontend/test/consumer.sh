@@ -26,3 +26,9 @@ JS
   npx vite build
 )
 node test/browser.mjs "$work"
+
+# Reuse the isolated Flask install to render the development showcase.
+"$work/.venv/bin/python" gallery/render.py
+npx tsc --ignoreConfig --noEmit --strict --jsx react-jsx --moduleResolution bundler \
+  --module esnext --target es2022 --types vite/client gallery/main.tsx
+node test/gallery.mjs
