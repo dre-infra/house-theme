@@ -1,7 +1,37 @@
-{#- Config travels as data- attributes (no inline script), so apps with a
-    strict Content-Security-Policy (script-src 'self') still get particles. -#}
+<details class="house-settings" hidden>
+    <summary>Appearance</summary>
+    {% if theme.scheme == 'auto' %}
+    <label>Mode
+        <select name="scheme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+        </select>
+    </label>
+    {% endif %}
+    <label>Palette
+        <select name="palette">
+            <option value="auto">Automatic</option>
+            {% for key, item in theme.palettes.items() %}
+            <option value="{{ key }}" data-direction="{{ item.direction }}"
+                    data-emojis='{{ item.emojis | tojson }}'>{{ 'Halloween night' if key == 'halloween_night' else item.label }}</option>
+            {% endfor %}
+        </select>
+    </label>
+    {% if theme.particles != "off" %}
+    <label>Effects
+        <select name="effects">
+            <option value="full">Full</option>
+            <option value="subtle">Subtle</option>
+            <option value="minimal">Minimal</option>
+        </select>
+    </label>
+    <small hidden>Reduced motion is on. Decorations are paused.</small>
+    {% endif %}
+</details>
 <script src="{{ url_for('house_theme.static', filename='house-theme.js') }}" defer
-        data-theme-key="{{ theme.key }}"
+        data-theme-key="{{ theme.key }}" data-scheme="{{ theme.scheme }}"
         data-direction="{{ theme.direction }}"
         data-particles="{{ theme.particles or 'on' }}"
+        data-birthday='{{ theme.birthday_emojis | tojson }}'
         data-emojis='{{ theme.emojis | tojson }}'></script>
