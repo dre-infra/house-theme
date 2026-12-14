@@ -132,6 +132,8 @@ def init_theme(app, scheme='auto'):
         theme = get_active_theme(day, birthdays)
         theme['scheme'] = scheme
         theme['particles'] = particles
+        theme['palettes'] = THEMES
+        theme['birthday_emojis'] = BIRTHDAY_EMOJIS if theme['birthday'] else []
         return {'theme': theme}
 
     return app

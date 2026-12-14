@@ -13,8 +13,7 @@ so a new holiday or color fix is made once here.
   `--text`, `--muted`, `--border`, `--shadow*`) toward the theme so the whole
   page reads as the season, not just the buttons.
 - Shows a banner, ambient emoji particles, and a burst on click
-- A small round button (bottom-left) turns the particles off and on. The
-  choice is remembered per device, per app (localStorage)
+- The Appearance menu remembers mode, palette and effects per browser origin
 - Birthday banners from `.env`, birthday first when it lands on a holiday
 
 | Theme | When | Primary | Secondary | Soft |
@@ -77,21 +76,33 @@ page. The theme injects no inline `<script>` (config rides on `data-`
 attributes), so a strict `script-src 'self'` CSP is fine; the head include
 does use an inline `<style>`, so `style-src` needs `'unsafe-inline'`.
 
-### Particle toggle
+### Appearance
 
-The script adds a floating round button in the bottom-left corner (the
-Dashboard pill is top-left). Tapping it stops the ambient particles and the
-click bursts; tapping again brings them back. It's hidden when the theme has
-no particles (Black History Month), when the device asks for reduced motion,
-and when `HOUSE_THEME_PARTICLES=off`.
+Open **Appearance** with Enter or Space, then Tab to the native selects.
+Use the arrow keys to change a selection.
 
-If the button covers something in an app, move it with CSS:
+- **System** follows device changes live. Light and Dark override it.
+  Apps using a fixed scheme omit this control.
+- **Automatic** uses the server calendar on each page load. Choosing a
+  palette changes the page colors and scene. The date, birthday greeting,
+  holiday banner and server-rendered favicon values stay tied to today.
+- **Full** (default) adds a local CSS scene with drifting symbols and
+  click celebrations. **Subtle** shows one brief symbol per click.
+  **Minimal** keeps the banner, selected values and focus feedback
+  without decorative motion. Themes without symbols stay still.
+- Reduced motion pauses decorations immediately. An existing
+  `house-theme-particles=off` preference starts in Minimal.
+  `HOUSE_THEME_PARTICLES=off` removes the effects selector and disables
+  decorations for the app. If localStorage is blocked, changes last
+  for the current page.
+
+Move the menu with CSS if it covers content.
 
 ```css
 :root { --house-toggle-bottom: 72px; --house-toggle-left: 12px; }
 ```
 
-or put your own button anywhere and the floating one isn't created:
+Existing custom effects buttons still toggle between Minimal and Full.
 
 ```html
 <button type="button" data-house-particles-toggle>✨ Effects</button>
@@ -132,6 +143,11 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 ruff check . && pytest -q
 ```
+
+Optional browser checks use Playwright and Chromium. Install them in the
+development environment with `pip install playwright` and
+`playwright install chromium`, then run `pytest -q tests/test_preferences.py`.
+Set `HOUSE_TEST_CHROMIUM` to use an existing Chromium executable.
 
 ## Shared CSS for Flask and React
 
