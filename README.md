@@ -132,3 +132,41 @@ python -m venv .venv && . .venv/bin/activate
 pip install -e ".[dev]"
 ruff check . && pytest -q
 ```
+
+## Shared CSS for Flask and React
+
+The Flask head include loads the shared tokens through `house-theme.css`
+and emits the active palette as before. For React, serve the package's
+`static/` files together and load `calendar.css` once. Pass the calendar
+key from `get_active_theme(day)["key"]` and an explicit light or dark scheme.
+
+```jsx
+<section data-house-theme={keyForToday} data-scheme="dark" className="card">
+  <h2>Today</h2>
+</section>
+```
+
+```css
+.card {
+    background: var(--surface);
+    color: var(--text);
+    padding: var(--space-4);
+    font: var(--size-body)/var(--leading-body) var(--font-body);
+    box-shadow: var(--shadow);
+}
+.card h2 { font: 700 var(--size-heading)/var(--leading-heading) var(--font-display); }
+.card :focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-offset); }
+```
+
+Both entry points import `tokens.css`. Spacing steps 1, 2, 3, 4, 6 and 8
+use quarter-rem units. Both schemes include the surface and accent colors
+listed above, plus `--shadow` and `--shadow-lift`. After changing palettes,
+run `python -m house_theme.calendar_css` in an editable checkout and commit
+the regenerated stylesheet.
+
+The local Latin variable WOFF2 subsets (normal, weights 100–900) come from
+@fontsource-variable/inter 5.3.2 and @fontsource-variable/outfit 5.3.1.
+Both use the SIL Open Font License 1.1. Keep the
+[Inter](src/house_theme/static/inter-OFL.txt) and
+[Outfit](src/house_theme/static/outfit-OFL.txt) notices with the files.
+Other glyphs fall back to system fonts.
